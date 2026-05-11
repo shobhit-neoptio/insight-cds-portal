@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Secrets and local overrides — do not publish
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.dev

@@ -1,0 +1,13 @@
+# Cloudflare Pages same-origin API proxy for the Neoptio Patient Portal frontend.
+#
+# The portal frontend only talks to the Portal API and only under the
+# `/screening` prefix (see portal/src/services/portalService.ts). All other
+# paths are SPA routes that must resolve to index.html.
+#
+# IMPORTANT: replace `neoptio-portal-api.fly.dev` with your actual Fly hostname
+# if you renamed the app.
+
+/screening/*  https://neoptio-portal-api.fly.dev/screening/:splat  200
+/health       https://neoptio-portal-api.fly.dev/health            200
+
+/*            /index.html                                          200
